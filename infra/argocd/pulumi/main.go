@@ -44,7 +44,9 @@ func main() {
 			Version:         pulumi.String(chartVersion),
 			RepositoryOpts:  helm.RepositoryOptsArgs{Repo: pulumi.String(chartRepository)},
 			Namespace:       pulumi.String(argocdNamespace),
-			CreateNamespace: pulumi.Bool(false),
+			// Keep namespace creation enabled so Helm repairs drift if the
+			// Pulumi-managed Namespace was removed outside of this stack.
+			CreateNamespace: pulumi.Bool(true),
 			Timeout:         pulumi.Int(900),
 			Values: pulumi.Map{
 				"global": pulumi.Map{
