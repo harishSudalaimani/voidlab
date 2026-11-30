@@ -19,7 +19,7 @@ opencost:
       operator: Exists
       effect: NoSchedule
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   exporter:
     replicas: 2
   topologySpreadConstraints:

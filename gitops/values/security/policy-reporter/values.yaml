@@ -1,6 +1,6 @@
 replicaCount: 1
 nodeSelector:
-  kubernetes.io/hostname: cp
+  kubernetes.io/hostname: talos-qt8-ykv
 tolerations:
   - key: node-role.kubernetes.io/control-plane
     operator: Exists
@@ -20,7 +20,7 @@ plugin:
   kyverno:
     enabled: true
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
@@ -39,7 +39,7 @@ ui:
         - name: kyverno
           host: http://policy-reporter-kyverno-plugin.policy-reporter.svc.cluster.local:8080
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists

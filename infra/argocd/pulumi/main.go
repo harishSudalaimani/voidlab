@@ -17,7 +17,6 @@ const (
 	argocdRelease   = "argocd"
 	chartName       = "argo-cd"
 	chartRepository = "https://argoproj.github.io/argo-helm"
-	controlPlane    = "cp"
 )
 
 func main() {
@@ -50,9 +49,6 @@ func main() {
 			Values: pulumi.Map{
 				"global": pulumi.Map{
 					"image": pulumi.Map{"tag": pulumi.String(appVersion)},
-					"nodeSelector": pulumi.Map{
-						"kubernetes.io/hostname": pulumi.String(controlPlane),
-					},
 					"tolerations": pulumi.Array{
 						pulumi.Map{
 							"key":      pulumi.String("node-role.kubernetes.io/control-plane"),
@@ -121,7 +117,6 @@ func main() {
 		}
 
 		ctx.Export("argocdNamespace", pulumi.String(argocdNamespace))
-		ctx.Export("argocdNodeName", pulumi.String(controlPlane))
 		ctx.Export("argocdAppVersion", pulumi.String(appVersion))
 		ctx.Export("argocdChartVersion", pulumi.String(chartVersion))
 		ctx.Export("argocdReleaseName", pulumi.String(argocdRelease))

@@ -50,7 +50,7 @@ core:
   existingSecret: harbor-secrets
   existingXsrfSecret: harbor-secrets
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -59,7 +59,7 @@ core:
 jobservice:
   existingSecret: harbor-secrets
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -71,14 +71,14 @@ registry:
     existingSecret: harbor-secrets
   registry:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
         effect: NoSchedule
   controller:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
@@ -86,7 +86,7 @@ registry:
 
 portal:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -94,7 +94,7 @@ portal:
 
 nginx:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -102,7 +102,7 @@ nginx:
 
 trivy:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -119,7 +119,7 @@ database:
     sslmode: disable
   internal:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
@@ -128,7 +128,7 @@ database:
 redis:
   internal:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
@@ -136,7 +136,7 @@ redis:
 
 exporter:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists

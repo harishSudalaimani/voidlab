@@ -1,6 +1,6 @@
 replicaCount: 2
 nodeSelector:
-  kubernetes.io/hostname: cp
+  kubernetes.io/hostname: talos-qt8-ykv
 
 config:
   inCluster: true

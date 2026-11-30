@@ -33,7 +33,7 @@ spec:
                 - key: kubernetes.io/hostname
                   operator: In
                   values:
-                    - cp
+                    - talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists

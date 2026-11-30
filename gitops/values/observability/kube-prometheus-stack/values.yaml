@@ -34,7 +34,7 @@ grafana:
         name: grafana-oidc
         key: client-secret
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -67,7 +67,7 @@ prometheusOperator:
   kubeletService:
     namespace: observability
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -75,7 +75,7 @@ prometheusOperator:
   admissionWebhooks:
     patch:
       nodeSelector:
-        kubernetes.io/hostname: cp
+        kubernetes.io/hostname: talos-qt8-ykv
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
@@ -91,7 +91,7 @@ kubeProxy:
 
 kube-state-metrics:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -105,7 +105,7 @@ prometheus-node-exporter:
 alertmanager:
   alertmanagerSpec:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
@@ -123,7 +123,7 @@ alertmanager:
 prometheus:
   prometheusSpec:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists

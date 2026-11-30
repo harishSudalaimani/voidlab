@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Node
 metadata:
-  name: cp
+  name: talos-qt8-ykv
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
     # These are the real Kubernetes nodes; never prune them with this app.

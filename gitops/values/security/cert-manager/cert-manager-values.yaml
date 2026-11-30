@@ -11,7 +11,7 @@ crds:
   keep: true
 
 nodeSelector:
-  kubernetes.io/hostname: cp
+  kubernetes.io/hostname: talos-qt8-ykv
 
 tolerations:
   - key: node-role.kubernetes.io/control-plane
@@ -25,7 +25,7 @@ dns01RecursiveNameserversOnly: true
 
 webhook:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -33,7 +33,7 @@ webhook:
 
 cainjector:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists

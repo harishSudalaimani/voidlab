@@ -1,7 +1,7 @@
 controller:
   replicas: 1
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -70,7 +70,7 @@ dashboard:
   readonly: true
   replicas: 2
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists

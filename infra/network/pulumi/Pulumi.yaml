@@ -1,5 +1,0 @@
-name: voidlab-network
-runtime: go
-description: VoidLab host firewall configuration for the single Kubernetes node cp
-backend:
-  url: https://api.pulumi.com

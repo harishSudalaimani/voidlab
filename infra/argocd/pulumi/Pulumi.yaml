@@ -1,5 +1,5 @@
 name: voidlab-argocd
 runtime: go
-description: VoidLab Argo CD installation on the single-node Kubernetes cluster
+description: VoidLab Argo CD bootstrap on the Talos-managed Kubernetes cluster
 backend:
   url: https://api.pulumi.com

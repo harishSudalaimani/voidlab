@@ -1,9 +1,0 @@
-config:
-  voidlab-network:kubernetesStack: snharish85-gmail-com-org/voidlab-kubernetes/k8
-  voidlab-network:lanCIDR: 192.168.29.0/24
-  voidlab-network:servers:
-    - name: cp
-      role: control-plane
-      address: 192.168.29.81
-      sshUser: dark
-      sshPrivateKeyPath: ~/.ssh/dark

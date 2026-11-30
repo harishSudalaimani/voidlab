@@ -16,7 +16,7 @@ preUpgradeChecker:
 # Keep Longhorn control-plane components on cp.
 global:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -34,7 +34,7 @@ longhornManager:
 longhornGlobalManager:
   replicas: 1
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -42,7 +42,7 @@ longhornGlobalManager:
 
 longhornDriver:
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
@@ -51,7 +51,7 @@ longhornDriver:
 longhornUI:
   replicas: 2
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   tolerations:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists

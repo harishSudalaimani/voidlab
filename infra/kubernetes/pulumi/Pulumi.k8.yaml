@@ -1,8 +1,0 @@
-config:
-  voidlab-kubernetes:podCIDR: 10.244.0.0/16
-  voidlab-kubernetes:servers:
-    - name: cp
-      role: control-plane
-      address: 192.168.29.81
-      sshUser: dark
-      sshPrivateKeyPath: ~/.ssh/dark

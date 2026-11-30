@@ -8,7 +8,7 @@ infisical:
   service:
     type: ClusterIP
   nodeSelector:
-    kubernetes.io/hostname: cp
+    kubernetes.io/hostname: talos-qt8-ykv
   topologySpreadConstraints:
     - maxSkew: 1
       topologyKey: kubernetes.io/hostname
@@ -32,7 +32,7 @@ postgresql:
   enabled: true
   primary:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
@@ -47,7 +47,7 @@ redis:
   architecture: standalone
   master:
     nodeSelector:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists

@@ -9,7 +9,7 @@ spec:
       io.kubernetes.service.name: technitium-dns
   nodeSelector:
     matchLabels:
-      kubernetes.io/hostname: cp
+      kubernetes.io/hostname: talos-qt8-ykv
   interfaces:
     - ^enp8s0$
   loadBalancerIPs: true
