@@ -17,6 +17,8 @@ spec:
   # The OpenBao UI is available by port-forward before the Gateway is ready.
   # Sync this route manually after the Gateway API and public Gateway are healthy.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     syncOptions:
       - ServerSideApply=true
       - SkipDryRunOnMissingResource=true

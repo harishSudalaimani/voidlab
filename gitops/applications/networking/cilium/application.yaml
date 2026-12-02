@@ -26,6 +26,8 @@ spec:
   # This is a pre-release. Keep it manual while Talos still runs Flannel and kube-proxy.
   # Sync only after the Talos CNI/proxy configuration is prepared and reviewed.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     retry:
       limit: -1
       backoff:

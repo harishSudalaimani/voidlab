@@ -1,4 +1,4 @@
-# This Application remains automated per the GitOps policy. Upstream lists
+# Keep this Application manual during the rollout. Upstream lists
 # cert-manager 1.21 as supporting Kubernetes only through 1.36; this cluster
 # reports Kubernetes 1.37.2. Keep the chart pinned until a stable release
 # confirms support for this Kubernetes version.

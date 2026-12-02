@@ -21,13 +21,13 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: observability
+  # Manual rollout switch: sync this app only when its prerequisites and secrets are ready.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     managedNamespaceMetadata:
       labels:
         istio.io/dataplane-mode: ambient
-    automated:
-      prune: true
-      selfHeal: true
     retry:
       limit: -1
       backoff:

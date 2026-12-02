@@ -21,6 +21,7 @@ spec:
     namespace: argocd
   syncPolicy:
     automated:
+      enabled: true # Rollout switch: true = auto-sync; false = manual Sync.
       prune: true
       selfHeal: true
     syncOptions:

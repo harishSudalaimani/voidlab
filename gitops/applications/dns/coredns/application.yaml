@@ -18,6 +18,7 @@ spec:
     namespace: kube-system
   syncPolicy:
     automated:
+      enabled: true # Rollout switch: true = auto-sync; false = manual Sync.
       prune: true
       selfHeal: true
     retry:

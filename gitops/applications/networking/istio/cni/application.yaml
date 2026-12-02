@@ -22,6 +22,8 @@ spec:
     server: https://kubernetes.default.svc
     namespace: istio-system
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     retry:
       limit: -1
       backoff:

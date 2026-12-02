@@ -26,6 +26,8 @@ spec:
     namespace: observability
   # Manual sync: create required Kubernetes Secrets out of band before deployment.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     managedNamespaceMetadata:
       labels:
         istio.io/dataplane-mode: ambient

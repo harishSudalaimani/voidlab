@@ -26,6 +26,8 @@ spec:
     namespace: longhorn-system
   # Sync manually after longhorn-oauth2-proxy exists in longhorn-system and the Gateway API is ready.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     syncOptions:
       - ServerSideApply=true
       - SkipDryRunOnMissingResource=true

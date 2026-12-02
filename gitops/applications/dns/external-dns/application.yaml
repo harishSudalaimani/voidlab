@@ -22,6 +22,8 @@ spec:
     namespace: external-dns
   # Manual sync: create required Kubernetes Secrets out of band before deployment.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     retry:
       limit: -1
       backoff:

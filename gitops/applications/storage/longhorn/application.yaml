@@ -29,6 +29,8 @@ spec:
     namespace: longhorn-system
   # Manual bootstrap: prepare Talos storage prerequisites before syncing Longhorn.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true

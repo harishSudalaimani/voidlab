@@ -25,6 +25,8 @@ spec:
     namespace: security
   # Manual bootstrap: sync after the Longhorn StorageClass is healthy.
   syncPolicy:
+    automated:
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true

@@ -28,9 +28,10 @@ spec:
       name: istio-validator-istio-system
       jsonPointers:
         - /webhooks/0/failurePolicy
+  # Manual rollout switch: sync this app only when its prerequisites and secrets are ready.
   syncPolicy:
     automated:
-      selfHeal: true
+      enabled: false # Rollout switch: true = auto-sync; false = manual Sync.
     retry:
       limit: -1
       backoff:
