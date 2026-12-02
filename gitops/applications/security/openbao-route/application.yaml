@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openbao-route
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: security
+  source:
+    repoURL: https://github.com/harishSudalaimani/voidlab.git
+    targetRevision: main
+    path: gitops/gateway-api/routes/openbao
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: security
+  # The OpenBao UI is available by port-forward before the Gateway is ready.
+  # Sync this route manually after the Gateway API and public Gateway are healthy.
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
+      - SkipDryRunOnMissingResource=true

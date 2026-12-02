@@ -7,9 +7,5 @@ metadata:
     app.kubernetes.io/name: argocd-rbac-cm
     app.kubernetes.io/part-of: argocd
 data:
-  policy.csv: |
-    g, argocd-admins, role:admin
-    g, /argocd-admins, role:admin
   policy.default: role:readonly
   policy.matchMode: glob
-  scopes: '[groups]'

@@ -8,7 +8,7 @@ resources:
   - harbor
   - headlamp
   - hubble
-  - infisical
+  - openbao
   - keycloak
   - kiali
   - longhorn

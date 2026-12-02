@@ -1,4 +1,4 @@
-# ztunnel is a DaemonSet and must run on every node, including cp.
+# ztunnel is a DaemonSet and must run on every Kubernetes node.
 tolerations:
   - operator: Exists
     effect: NoSchedule

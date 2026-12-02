@@ -8,7 +8,7 @@ tenant:
     tag: latest
     pullPolicy: Always
 
-  # This Secret is produced by the InfisicalStaticSecret resource, not Git.
+  # Provide this Kubernetes Secret out of band before starting the Tenant.
   configSecret:
     name: minio-env-configuration
     existingSecret: true
@@ -18,7 +18,8 @@ tenant:
       # A single-node tenant suits the single-node cluster. It is not distributed MinIO.
       servers: 1
       volumesPerServer: 1
-      size: 1Ti
+      # The Talos node currently reports about 247 GiB free on /var.
+      size: 100Gi
       storageClassName: longhorn-minio-single
       # The Chainguard image runs as UID/GID 65532; grant that identity access
       # to the Longhorn volume.

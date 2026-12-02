@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: infisical-secrets-operator
+  name: openbao
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -10,24 +10,21 @@ metadata:
 spec:
   project: security
   sources:
-    - repoURL: https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/
-      chart: secrets-operator
-      targetRevision: v0.11.18
+    - repoURL: https://openbao.github.io/openbao-helm
+      chart: openbao
+      targetRevision: 0.30.0
       helm:
-        releaseName: infisical-secrets-operator
+        releaseName: openbao
         valueFiles:
-          - $values/gitops/values/security/infisical-secrets-operator/values.yaml
+          - $values/gitops/values/security/openbao/values.yaml
     - repoURL: https://github.com/harishSudalaimani/voidlab.git
       targetRevision: main
       ref: values
-      path: gitops/values/security/infisical-secrets-operator/resources
   destination:
     server: https://kubernetes.default.svc
     namespace: security
+  # Manual bootstrap: sync after the Longhorn StorageClass is healthy.
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
     syncOptions:
+      - CreateNamespace=true
       - ServerSideApply=true
-      - SkipDryRunOnMissingResource=true

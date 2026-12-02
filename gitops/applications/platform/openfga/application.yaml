@@ -17,20 +17,14 @@ spec:
         releaseName: openfga
         valueFiles:
           - $values/gitops/values/platform/openfga/values.yaml
-    - repoURL: https://github.com/harishSudalaimani/voidlab.git
-      targetRevision: main
-      ref: values
-      path: gitops/values/platform/openfga/resources
   destination:
     server: https://kubernetes.default.svc
     namespace: openfga
+  # Manual sync: create required Kubernetes Secrets out of band before deployment.
   syncPolicy:
     managedNamespaceMetadata:
       labels:
         istio.io/dataplane-mode: ambient
-    automated:
-      prune: true
-      selfHeal: true
     retry:
       limit: -1
       backoff:

@@ -48,6 +48,8 @@ updateStrategy:
 socketLB:
   hostNamespaceOnly: true
 bpf:
+  # Talos forwards Kubernetes DNS to the host resolver; Cilium's BPF host routing needs this compatibility mode.
+  hostLegacyRouting: true
   masquerade: false
 operator:
   replicas: 1

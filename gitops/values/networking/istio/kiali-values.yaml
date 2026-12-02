@@ -1,4 +1,4 @@
-# Schedule the Kiali operator on cp.
+# Schedule the Kiali operator on the Talos control-plane node.
 nodeSelector:
   kubernetes.io/hostname: talos-qt8-ykv
 tolerations:

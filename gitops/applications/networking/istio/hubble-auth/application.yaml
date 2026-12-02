@@ -20,17 +20,12 @@ spec:
       ref: values
     - repoURL: https://github.com/harishSudalaimani/voidlab.git
       targetRevision: main
-      path: gitops/values/networking/istio/hubble-resources
-    - repoURL: https://github.com/harishSudalaimani/voidlab.git
-      targetRevision: main
       path: gitops/gateway-api/routes/hubble
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system
+  # Manual sync: create required Kubernetes Secrets out of band before deployment.
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
     retry:
       limit: -1
       backoff:

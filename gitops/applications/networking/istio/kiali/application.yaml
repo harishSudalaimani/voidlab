@@ -27,9 +27,6 @@ spec:
           - $values/gitops/values/networking/istio/kiali-oauth2-proxy-values.yaml
     - repoURL: https://github.com/harishSudalaimani/voidlab.git
       targetRevision: main
-      path: gitops/values/networking/istio/kiali-resources
-    - repoURL: https://github.com/harishSudalaimani/voidlab.git
-      targetRevision: main
       path: gitops/gateway-api/routes/kiali
     - repoURL: https://github.com/harishSudalaimani/voidlab.git
       targetRevision: main
@@ -37,10 +34,8 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: istio-system
+  # Manual sync: create required Kubernetes Secrets out of band before deployment.
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
     retry:
       limit: -1
       backoff:

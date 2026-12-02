@@ -5,6 +5,15 @@ metadata:
   namespace: kube-system
 data:
   Corefile: |
+    # Keep the private zone on Technitium, but do not make cluster bootstrap
+    # depend on Technitium being available. External Git and chart sources
+    # must resolve while Longhorn, OpenBao, and Technitium are being installed.
+    kiroku.life:53 {
+        errors
+        cache 30
+        forward . 10.108.57.178
+    }
+
     .:53 {
         errors
         health {
@@ -17,7 +26,7 @@ data:
             ttl 30
         }
         prometheus :9153
-        forward . 10.108.57.178
+        forward . 1.1.1.1 9.9.9.9
         cache 30
         loop
         reload

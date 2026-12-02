@@ -1,0 +1,29 @@
+global:
+  tlsDisable: true
+
+injector:
+  enabled: false
+
+csi:
+  enabled: false
+
+server:
+  standalone:
+    enabled: true
+  ha:
+    enabled: false
+  dataStorage:
+    enabled: true
+    size: 5Gi
+    storageClass: longhorn
+    accessMode: ReadWriteOnce
+  nodeSelector:
+    kubernetes.io/hostname: talos-qt8-ykv
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+
+ui:
+  enabled: true
+  serviceType: ClusterIP

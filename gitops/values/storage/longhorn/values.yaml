@@ -1,6 +1,6 @@
 defaultSettings:
   createDefaultDiskLabeledNodes: true
-  defaultDataPath: /var/lib/longhorn/
+  defaultDataPath: /var/mnt/longhorn/
   defaultReplicaCount: 1
   storageMinimalAvailablePercentage: 15
   taintToleration: node-role.kubernetes.io/control-plane:NoSchedule
@@ -13,7 +13,7 @@ persistence:
 preUpgradeChecker:
   jobEnabled: false
 
-# Keep Longhorn control-plane components on cp.
+# Keep Longhorn control-plane components on the Talos control-plane node.
 global:
   nodeSelector:
     kubernetes.io/hostname: talos-qt8-ykv
@@ -22,7 +22,7 @@ global:
       operator: Exists
       effect: NoSchedule
 
-# The manager runs on the node tagged for Longhorn storage; cp is the only node.
+# The manager runs on the only node tagged for Longhorn storage.
 longhornManager:
   nodeSelector:
     storage.voidlab.io/longhorn: "true"

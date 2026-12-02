@@ -21,13 +21,11 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: observability
+  # Manual sync: create required Kubernetes Secrets out of band before deployment.
   syncPolicy:
     managedNamespaceMetadata:
       labels:
         istio.io/dataplane-mode: ambient
-    automated:
-      prune: true
-      selfHeal: true
     retry:
       limit: -1
       backoff:

@@ -15,9 +15,7 @@ spec:
     path: gitops/policies/cilium
   destination:
     server: https://kubernetes.default.svc
+  # Manual sync: wait for the Cilium CNI deployment and its CRDs before applying policies.
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
     syncOptions:
       - ServerSideApply=true

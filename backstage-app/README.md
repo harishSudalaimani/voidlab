@@ -9,7 +9,7 @@ Create a confidential client with ID `backstage` in the `voidlab` realm. Enable 
 - Redirect URI: `https://backstage.kiroku.life/api/auth/oidc/handler/frame`
 - Web origin: `https://backstage.kiroku.life`
 
-The sign-in resolver allows the `harish8.com` email domain and maps the email local-part to a Backstage User entity. The current catalog entity is named `contact`; mark the Keycloak user's email as verified. Deployment secrets are read from Infisical and must not be committed here. See `gitops/README.md` for the Infisical keys and deployment steps.
+The sign-in resolver allows the `harish8.com` email domain and maps the email local-part to a Backstage User entity. The current catalog entity is named `contact`; mark the Keycloak user's email as verified. Deployment secrets must be provisioned separately and must not be committed here.
 
 ## Build
 
@@ -30,4 +30,4 @@ docker login harbor.kiroku.life -u '<push-robot-username>'
 docker push harbor.kiroku.life/library/voidlab-backstage:1.55.2-oidc1
 ```
 
-The cluster uses a separate pull-only robot whose credentials are synchronized from Infisical. Publish the image before updating the GitOps deployment to reference its tag. The deployment values are in `gitops/values/platform/backstage/values.yaml`.
+The cluster uses a separate pull-only robot whose credentials must be provided in a Kubernetes image-pull Secret out of band. Publish the image before updating the GitOps deployment to reference its tag. The deployment values are in `gitops/values/platform/backstage/values.yaml`.

@@ -594,14 +594,14 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: infisical
-  title: Infisical
-  description: Secrets manager used by the GitOps workloads
+  name: openbao
+  title: OpenBao
+  description: Standalone secrets manager; workload secret sync is not configured
   annotations:
-    argocd/app-name: infisical
+    argocd/app-name: openbao
   links:
-    - url: https://infisical.kiroku.life
-      title: Infisical UI
+    - url: https://openbao.kiroku.life
+      title: OpenBao UI
       icon: dashboard
 spec:
   type: service
@@ -686,26 +686,6 @@ spec:
   lifecycle: production
   owner: group:default/platform
   system: voidlab-platform
----
-apiVersion: backstage.io/v1alpha1
-kind: Component
-metadata:
-  name: infisical-secrets-operator
-  title: Infisical Secrets Operator
-  description: Synchronizes Infisical secrets into Kubernetes Secrets for GitOps workloads
-  annotations:
-    argocd/app-name: infisical-secrets-operator
-  links:
-    - url: https://infisical.com/docs/integrations/platforms/kubernetes
-      title: Kubernetes integration documentation
-      icon: docs
-spec:
-  type: service
-  lifecycle: production
-  owner: group:default/platform
-  system: voidlab-platform
-  dependsOn:
-    - component:default/infisical
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Component
@@ -881,23 +861,6 @@ spec:
   system: voidlab-platform
   dependsOn:
     - component:default/istio-public-gateway
----
-apiVersion: backstage.io/v1alpha1
-kind: Component
-metadata:
-  name: observability-credentials
-  title: Observability Credentials
-  description: Provisions MinIO credentials and syncs object storage access for Loki and Tempo
-  annotations:
-    argocd/app-name: observability-credentials
-spec:
-  type: service
-  lifecycle: production
-  owner: group:default/platform
-  system: voidlab-platform
-  dependsOn:
-    - component:default/infisical
-    - component:default/minio
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Component
